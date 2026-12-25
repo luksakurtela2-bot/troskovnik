@@ -1,0 +1,105 @@
+@font-face{font-family:"IS";src:url(font/instrumentsans-var-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"IS";src:url(font/instrumentsans-var-latin-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+:root{
+  --s0:#ffffff; --s1:#f4f8fc; --s2:#dfe8f4; --papir:#ffffff; --udub:#e6edf6; --tinta:#14305a; --tinta-2:#41577a; --tiho:#566782; --crta:#d9e2ee;
+  --modra:#1f62cc; --na-modroj:#ffffff; --oprez:#8a5200; --oprez-meko:#fbf1dc;
+  --d1:#2f74e0; --d2:#14305a; --d3:#7ba7ea; --d4:#8796ae;
+  --mirno:cubic-bezier(.22,.9,.24,1); --rub:max(20px,env(safe-area-inset-left)); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --s0:#22437a; --s1:#142b53; --s2:#0a1832; --papir:#132748; --udub:#0d1d39; --tinta:#eef3fb; --tinta-2:#c0cee4; --tiho:#a5b6d1; --crta:#2a4270;
+  --modra:#86b4ff; --na-modroj:#0a1832; --oprez:#f0c36a; --oprez-meko:#33301f;
+  --d1:#5a9bff; --d2:#e4ecf9; --d3:#3b68b4; --d4:#8fa3c4; color-scheme:dark;
+}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--s1);-webkit-text-size-adjust:100%;overscroll-behavior:none}
+body{font:400 16px/1.35 "IS",system-ui,sans-serif;color:var(--tinta);overscroll-behavior:none;min-height:100dvh;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;border:0;background:none;border-radius:0;padding:0;appearance:none}
+button{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+:focus-visible{outline:2px solid var(--modra);outline-offset:2px}
+.skriveno{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main{overflow-x:clip;max-width:520px;margin:auto;min-height:100dvh;display:flex;flex-direction:column}
+
+.pozadina{position:fixed;z-index:-1;inset:-1px;background:radial-gradient(130% 62% at 50% 34%,var(--s0),var(--s1) 52%,var(--s2))}
+.klizac{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--udub);border-radius:12px;isolation:isolate}
+.klizac button{min-height:44px;padding:0 3px;font-size:15px;font-weight:500;color:var(--tinta-2);white-space:nowrap;transition:color .16s}
+.klizac button[aria-checked=true]{color:var(--na-modroj);font-weight:600}
+.plocica{position:absolute;z-index:-1;left:0;top:0;border-radius:10px;background:var(--modra);transition:transform .32s var(--mirno),width .32s var(--mirno)}
+.mirna .plocica{transition:none}
+.unos{display:flex;gap:8px}
+.polje{flex:1;min-width:0;display:block;background:var(--udub);border-radius:12px;padding:7px 12px 6px}
+.polje:focus-within{box-shadow:inset 0 0 0 2px var(--modra)}
+.polje span{display:block;font-size:13px;color:var(--tiho)}
+.polje input{width:100%;height:28px;font-size:18px;font-weight:600;outline:0;font-variant-numeric:tabular-nums}
+.polje input::placeholder{color:var(--tiho)}
+
+/* riječi naloga: tamno je ono što se mijenja, veznici su dalje, u magli */
+.cijelo,.skupa{white-space:nowrap}
+@media (max-width:374px){.skupa{white-space:normal}}
+.veza{color:var(--tiho);font-weight:500}
+.rijec{font-weight:600;letter-spacing:inherit;color:var(--tinta);touch-action:manipulation}
+input.rijec{outline:0;border-radius:0;vertical-align:baseline;max-width:100%}
+input.rijec::placeholder{color:var(--modra);opacity:1}
+.opomena{color:var(--oprez);font-size:15px}
+.dno{padding:0 var(--rub) calc(env(safe-area-inset-bottom) + 18px);margin-top:auto}
+.nema{font-size:14px;color:var(--tiho);padding-top:10px;display:grid;gap:3px}
+.nema b{font-weight:600;color:var(--tinta-2)}
+.prazno{padding:26px 0 18px;font-size:19px;font-weight:500;color:var(--tinta-2);max-width:18em}
+.redak-postavke{display:flex;justify-content:space-between;gap:16px;align-items:center;width:100%;min-height:52px;margin-top:14px;border-top:1px solid var(--crta);border-bottom:1px solid var(--crta);font-weight:500;text-align:left}
+.redak-postavke span:last-child{color:var(--tiho);font-weight:400;font-size:14.5px;text-align:right}
+.tecaj{font-size:13px;color:var(--tiho);padding-top:10px}
+.tecaj.oprez{color:var(--oprez)}
+
+/* list odozdo */
+.zastor{position:fixed;inset:0;background:rgba(12,30,62,.38);z-index:10;opacity:0;transition:opacity .28s}
+.zastor.da{opacity:1}
+.list{position:fixed;z-index:11;left:0;right:0;bottom:0;max-width:520px;margin:auto;max-height:calc(100dvh - env(safe-area-inset-top) - 18px);display:flex;flex-direction:column;background:var(--papir);border-radius:22px 22px 0 0;transform:translateY(100%);transition:transform .38s var(--mirno);will-change:transform;outline:0}
+.list.da{transform:none}.list.vuce{transition:none}
+.hvat{position:relative;padding:20px var(--rub) 10px;display:flex;align-items:center;justify-content:space-between;touch-action:none;cursor:grab}
+.hvat i{position:absolute;top:8px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:var(--crta)}
+.hvat h2{font-size:21px;font-weight:600;letter-spacing:-.015em}
+.hvat button{min-height:44px;padding-left:16px;color:var(--modra);font-weight:500}
+.sadrzaj{overflow-y:auto;overscroll-behavior:contain;padding:0 var(--rub) calc(env(safe-area-inset-bottom) + 24px)}
+.sazetak{padding-bottom:16px}
+.sazetak b{display:block;font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sazetak span{color:var(--tinta-2);font-size:15.5px}
+.grupa{border-top:1px solid var(--crta);padding:13px 0 12px}
+.grupa h3{display:flex;align-items:baseline;gap:8px;font-size:16.5px;font-weight:600}
+.grupa h3 b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grupa dl{display:grid;gap:7px;padding-top:9px;font-size:14.5px}
+.grupa dl div{display:grid;grid-template-columns:minmax(6.5em,2fr) 3fr;gap:12px}
+.grupa dt{color:var(--tiho)}.grupa dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.grupa .oprez dt,.grupa .oprez dd{color:var(--oprez)}
+.grupa p,.opis{font-size:13.5px;color:var(--tiho);padding-top:9px}
+.postavka{border-top:1px solid var(--crta);padding:13px 0 14px;display:grid;gap:9px}
+.postavka h3{font-size:16px;font-weight:600}
+.postavka .opis{padding:0}
+.vrati{justify-self:start;min-height:44px;color:var(--modra);font-weight:500}
+.trazi{position:sticky;top:0;background:var(--papir);padding-bottom:8px;z-index:1}
+.trazi input{width:100%;height:46px;padding:0 14px;font-size:17px;border-radius:12px;background:var(--udub)}
+.trazi input::placeholder{color:var(--tiho)}
+.izbor h3{font-size:14.5px;font-weight:600;color:var(--tiho);padding:18px 0 4px}
+.izbor button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:50px;border-top:1px solid var(--crta);text-align:left;font-weight:500;font-size:17px}
+.izbor button span{font-weight:400;font-size:15px;color:var(--tiho)}
+.veliki button,.izbor.veliki button{min-height:58px;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.izbor button[aria-checked=true]{color:var(--modra);font-weight:650}
+.izbor button:active{opacity:.6}
+
+/* tipkovnica je gore: rezultat ostaje vidljiv iznad nje */
+.traka{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;min-height:50px;padding:0 6px 0 var(--rub);background:var(--papir);box-shadow:0 -1px 0 var(--crta);visibility:hidden;opacity:0;transition:opacity .16s}
+.traka.da{visibility:visible;opacity:1}
+.traka b{margin-left:auto;font-weight:650;color:var(--modra);font-variant-numeric:tabular-nums}
+.traka button{min-height:44px;padding:0 10px;color:var(--modra);font-weight:600}
+.vijest{position:fixed;z-index:8;left:var(--rub);right:var(--rub);bottom:calc(env(safe-area-inset-bottom) + 12px);max-width:488px;margin:auto;display:flex;align-items:center;justify-content:space-between;background:var(--tinta);color:var(--papir);border-radius:14px;padding:2px 6px 2px 16px}
+.vijest button{min-height:44px;padding:0 12px;font-weight:600}
+
+.brava{min-height:100dvh;max-width:420px;margin:auto;padding:calc(env(safe-area-inset-top) + 18dvh) 28px 40px}
+.brava h2{font-size:30px;font-weight:600;letter-spacing:-.02em}
+.brava p{color:var(--tinta-2);padding:8px 0 22px}
+.brava form{display:grid;gap:10px}
+#zalijepi{min-height:50px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--modra);color:var(--modra);font-weight:600}
+.brava .polje input{font-size:16px;font-weight:500}
+.glavni{min-height:50px;border-radius:12px;background:var(--modra);color:var(--na-modroj);font-weight:600}
+.mirno *,.mirno *::before,.mirno *::after{transition:none!important;animation:none!important}
+.traka #traka-tko{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.traka b,.traka button{flex:none}
